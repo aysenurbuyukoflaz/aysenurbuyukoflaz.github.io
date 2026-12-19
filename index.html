@@ -179,7 +179,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 1.25rem;
+      padding: 0.75rem;
       text-align: center;
       overflow: hidden;
     }
@@ -189,6 +189,11 @@
       height: 100%;
       object-fit: cover;
       border-radius: 2px;
+    }
+
+    .project-media svg {
+      width: 100%;
+      height: 100%;
     }
 
     .media-placeholder-label {
@@ -416,4 +421,206 @@
 
         <article class="project-row">
           <div class="project-media">
-            <!-- Görsel eklemek için: <img src="g
+            <!-- Sürü İHA Haberleşme Mimarisi SVG Şeması -->
+            <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sürü İHA Haberleşme Mimarisi Şeması">
+              <!-- Bağlantı çizgileri -->
+              <line x1="180" y1="58" x2="90" y2="152" stroke="#a65257" stroke-width="1.8" stroke-dasharray="5 4" />
+              <line x1="180" y1="58" x2="270" y2="152" stroke="#a65257" stroke-width="1.8" stroke-dasharray="5 4" />
+              <line x1="90" y1="152" x2="270" y2="152" stroke="#7a7071" stroke-width="1.6" stroke-dasharray="4 4" />
+              <!-- Düğüm 1: Lider İHA / GCS -->
+              <circle cx="180" cy="58" r="26" fill="#fbf5f5" stroke="#592e31" stroke-width="2" />
+              <text x="180" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#592e31" font-family="sans-serif">İHA-1</text>
+              <text x="180" y="69" text-anchor="middle" font-size="9" fill="#7a7071" font-family="sans-serif">Lider</text>
+              <!-- Düğüm 2 -->
+              <circle cx="90" cy="152" r="24" fill="#fbf5f5" stroke="#592e31" stroke-width="2" />
+              <text x="90" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#592e31" font-family="sans-serif">İHA-2</text>
+              <!-- Düğüm 3 -->
+              <circle cx="270" cy="152" r="24" fill="#fbf5f5" stroke="#592e31" stroke-width="2" />
+              <text x="270" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#592e31" font-family="sans-serif">İHA-3</text>
+              <!-- Etiketler -->
+              <rect x="88" y="92" width="58" height="18" rx="3" fill="#f4eaea" />
+              <text x="117" y="104" text-anchor="middle" font-size="9.5" font-weight="600" fill="#a65257" font-family="monospace">MAVLink</text>
+              <rect x="218" y="92" width="46" height="18" rx="3" fill="#f4eaea" />
+              <text x="241" y="104" text-anchor="middle" font-size="9.5" font-weight="600" fill="#a65257" font-family="monospace">UDP</text>
+              <rect x="155" y="143" width="50" height="18" rx="3" fill="#f4eaea" />
+              <text x="180" y="155" text-anchor="middle" font-size="9.5" font-weight="600" fill="#7a7071" font-family="monospace">UWB</text>
+              <!-- Alt başlık -->
+              <text x="180" y="202" text-anchor="middle" font-size="10" fill="#7a7071" font-family="sans-serif">Sürü İHA Haberleşme Topolojisi</text>
+            </svg>
+          </div>
+          <div>
+            <div class="project-meta">Ekip projesi • Finalist</div>
+            <h3 class="project-title">Teknofest 2026 Sürü İHA</h3>
+            <p class="project-desc">
+              Sürü halindeki insansız hava araçları arasında düşük gecikmeli ve güvenilir veri aktarımı sağlayan haberleşme mimarisi araştırması ve geliştirme çalışmaları.
+            </p>
+            <p class="project-desc">
+              MAVLink protokolü, UDP soketleri ve Ultra-Wideband (UWB) teknolojileri üzerine kodlama ve sistem entegrasyonu gerçekleştirildi.
+            </p>
+            <p class="project-tech">Python, MAVLink, UDP Sockets, UWB</p>
+            <div class="btn-group">
+              <a class="btn btn-primary" href="https://github.com/aysenurbuyukoflaz" target="_blank" rel="noopener">GitHub profilim</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-row">
+          <div class="project-media">
+            <img src="gorseller/akademik-graf.png" alt="Akademik Danışman Öneri Sistemi arayüzü">
+          </div>
+          <div>
+            <div class="project-meta">Ekip projesi</div>
+            <h3 class="project-title">Akademik Danışman Öneri Sistemi</h3>
+            <p class="project-desc">
+              1.239 akademik kayıt üzerinden akademisyenlerin çalışma alanlarını ve iş birliği potansiyellerini analiz ederek danışman önerileri sunan Python uygulaması.
+            </p>
+            <p class="project-desc">
+              BFS algoritması, derece merkeziliği (degree centrality) ile Jaccard, Overlap ve Cosine benzerlik metrikleri uygulandı; birim testleri (unit tests) ve graf dışa aktarma özellikleri eklendi.
+            </p>
+            <p class="project-tech">Python, Graf Algoritmaları, Unit Testing, CLI</p>
+            <div class="btn-group">
+              <a class="btn btn-primary" href="https://github.com/ismailemret/academicgraph" target="_blank" rel="noopener">Kaynak kodu</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-row">
+          <div class="project-media">
+            <img src="gorseller/pardus-log.png" alt="Pardus Log Analyzer ekran görüntüsü">
+          </div>
+          <div>
+            <h3 class="project-title">Pardus Log Analyzer</h3>
+            <p class="project-desc">
+              Pardus Linux sistemlerinde log dosyalarını modüler şekilde analiz eden, filtreleyen ve raporlayan bir Bash aracı. Otomatik zamanlanmış görevler için cron yönetimi içeriyor.
+            </p>
+            <p class="project-desc">
+              Komut satırı (CLI), whiptail ile terminal arayüzü (TUI) ve Zenity ile grafik arayüz (GUI) olmak üzere üç farklı kipte çalışıyor.
+            </p>
+            <p class="project-tech">Bash, Linux (Pardus), cron, whiptail, Zenity</p>
+            <div class="btn-group">
+              <a class="btn btn-primary" href="https://github.com/aysenurbuyukoflaz/pardus-log-analyzer" target="_blank" rel="noopener">Kaynak kodu</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-row">
+          <div class="project-media">
+            <img src="gorseller/mazeball.png" alt="MazeBall oyun içi ekran görüntüsü">
+          </div>
+          <div>
+            <h3 class="project-title">MazeBall</h3>
+            <p class="project-desc">
+              Boru parçalarını döndürerek topu çıkışa ulaştırmaya dayalı tarayıcı tabanlı bulmaca oyunu.
+            </p>
+            <p class="project-desc">
+              Yolun geçerliliği ve bağlantısı Derinlik Öncelikli Arama (DFS) algoritması ile kontrol ediliyor; ses kontrolleri ve durum yönetimi içeriyor.
+            </p>
+            <p class="project-tech">JavaScript, HTML5 Canvas, CSS, DFS</p>
+            <div class="btn-group">
+              <a class="btn btn-outline" href="https://github.com/aysenurbuyukoflaz/Game" target="_blank" rel="noopener">Kaynak kodu</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-row">
+          <div class="project-media">
+            <img src="gorseller/veri-yapilari.png" alt="Arama Veri Yapılarının Analizi karşılaştırma grafiği">
+          </div>
+          <div>
+            <h3 class="project-title">Arama Veri Yapılarının Analizi</h3>
+            <p class="project-desc">
+              370.105 İngilizce kelimeden oluşan veri seti üzerinde Sıralı Dizi (Sorted Array), İkili Arama Ağacı (BST), AVL Ağacı ve Hash Table veri yapılarının Python ile sıfırdan uygulanıp performanslarının ölçüldüğü proje.
+            </p>
+            <p class="project-tech">Python, Veri Yapıları, Algoritma Analizi</p>
+            <div class="btn-group">
+              <a class="btn btn-outline" href="https://github.com/aysenurbuyukoflaz" target="_blank" rel="noopener">Kaynak kodu</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-row">
+          <div class="project-media">
+            <img src="gorseller/futbol-db.png" alt="Futbol Ligi Veri Tabanı ER diyagramı">
+          </div>
+          <div>
+            <h3 class="project-title">Futbol Ligi Veri Tabanı</h3>
+            <p class="project-desc">
+              Chen ve Kazayağı (Crow's Foot) ER diyagramları ile tasarlanmış, normalizasyon kurallarına uygun MySQL şeması ve çok tablolu SQL join sorguları içeren lig yönetimi veri tabanı.
+            </p>
+            <p class="project-tech">MySQL, SQL, ER Diyagramı</p>
+            <div class="btn-group">
+              <a class="btn btn-outline" href="https://github.com/aysenurbuyukoflaz" target="_blank" rel="noopener">Kaynak kodu</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- DİĞER ÇALIŞMALAR -->
+      <section class="other-section">
+        <h2 class="section-title">Diğer</h2>
+        <ul class="other-list">
+          <li><strong>Araç İlan Sistemi (Ekip Projesi):</strong> PHP ve MySQL ile geliştirilmiş web uygulaması. <a href="https://github.com/EnesErkani/Arac-Sistemi-PHP-Proje" target="_blank" rel="noopener">Repo</a></li>
+          <li><strong>Yapay Zeka Destekli Görsel Sınıflandırma:</strong> PHP, Python (MobileNetV2) ve JSON iş kuyruğu ile çalışan web uygulaması.</li>
+          <li><strong>Akıllı Şehir Lojistik Simülasyonu:</strong> Java'da OOP, özel exception sınıfları ve kuyruk (queue) veri yapılarıyla geliştirilmiş simülasyon.</li>
+          <li><strong>8086 Assembly Selection Sort:</strong> emu8086 ortamında bellekteki (DS:0200h–DS:0209h) 10 işaretsiz 8-bit tamsayıyı sıralayan Assembly programı.</li>
+          <li><strong>Rust Dili İncelemesi:</strong> Sahiplik (ownership), eşzamanlılık (concurrency), trait yapıları ve bellek yönetimi üzerine teknik dokümantasyon ve sunum.</li>
+          <li><strong>SEED Labs Siber Güvenlik:</strong> Ubuntu 20.04 ve Docker üzerinde şifre analizi, TCP SYN flood, SQL injection ve XSS laboratuvar uygulamaları.</li>
+        </ul>
+      </section>
+
+      <!-- TEKNOLOJİLER -->
+      <section id="teknolojiler" class="skills-section">
+        <h2 class="section-title">Kullandığım teknolojiler</h2>
+        <div class="skills-grid">
+          <div class="skill-item">
+            <h3>Programlama Dilleri</h3>
+            <p>Python, Java, C#, C, JavaScript, PHP, Rust, SQL, Bash, 8086 Assembly, HTML, CSS</p>
+          </div>
+          <div class="skill-item">
+            <h3>Oyun Geliştirme</h3>
+            <p>Unity (2D/3D mekanikler, C#), HTML5 Canvas</p>
+          </div>
+          <div class="skill-item">
+            <h3>Linux & Sistem</h3>
+            <p>Pardus, Ubuntu, Bash betikleme, cron, Docker, VirtualBox</p>
+          </div>
+          <div class="skill-item">
+            <h3>Veri Tabanı & Güvenlik</h3>
+            <p>MySQL, ER diyagramları, SEED Labs, SQL Injection, XSS</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- İLETİŞİM -->
+    <footer id="iletisim">
+      <h2 class="section-title">İletişim</h2>
+      <p>Projelerim hakkında konuşmak ya da staj ve iş fırsatları için bana ulaşabilirsin.</p>
+      <div class="footer-links">
+        <a href="mailto:aysenurbuyukoflaz@gmail.com">aysenurbuyukoflaz@gmail.com</a>
+        <a href="https://www.linkedin.com/in/ay%C5%9Fe-nur-b%C3%BCy%C3%BCkoflaz-71a416332" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/aysenurbuyukoflaz" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="copyright">© 2026 Ayşe Nur Büyükoflaz</div>
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll("#debugGame .code-line");
+    const caption = document.getElementById("debugCaption");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("correct", "wrong"));
+        if (btn.dataset.bug === "true") {
+          btn.classList.add("correct");
+          caption.textContent = "Doğru! =+ yerine += kullanılmalı.";
+        } else {
+          btn.classList.add("wrong");
+          caption.textContent = "Bu satır temiz, başka bir satırı dene.";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
