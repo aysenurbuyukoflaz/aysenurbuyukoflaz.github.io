@@ -1,4 +1,3 @@
-@"
 # Ayşe Nur Büyükoflaz — Portföy Sitesi
 
 Bu repo, kişisel portföy ve proje vitrin sitemin kaynak kodlarını barındırmaktadır.
