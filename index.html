@@ -1,1 +1,488 @@
-﻿<!DOCTYPE html><html lang='tr'><head><meta charset='UTF-8'><title>Ayşe Nur Büyükoflaz</title></head><body><h1>Yakında yayında...</h1></body></html>
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayşe Nur Büyükoflaz — Bilgisayar Mühendisliği Öğrencisi</title>
+  <style>
+    :root {
+      --bg: #f9fafb;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --badge-bg: #f3f4f6;
+      --badge-text: #374151;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: #1e3a8a33;
+      --badge-bg: #334155;
+      --badge-text: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    header {
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .bio {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.25rem;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.95rem;
+    }
+
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 2.5rem 0 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .project-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .project-meta {
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .project-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .tag {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.78rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .project-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .project-links a:hover {
+      text-decoration: underline;
+    }
+
+    .other-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .other-list li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.9rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .other-list strong {
+      color: var(--text);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1rem 1.1rem;
+      border-radius: 8px;
+    }
+
+    .skill-box h3 {
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+
+    .skill-box p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    footer .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 0.75rem 0 1.25rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .copyright {
+      font-size: 0.82rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="top-bar">
+        <h1>Ayşe Nur Büyükoflaz</h1>
+        <button class="theme-btn" id="themeToggle" type="button">Koyu Tema</button>
+      </div>
+      <p class="bio">
+        Bursa Teknik Üniversitesi'nde bilgisayar mühendisliği 3. sınıf öğrencisiyim. Python ile graf ve algoritma analizleri, Linux kabuk betikleri, İHA haberleşme mimarileri, veri tabanı tasarımları ve tarayıcı oyunları geliştiriyorum. Siber güvenlik ve Unity ile oyun geliştirmeye de ilgi duyuyorum.
+      </p>
+      <nav>
+        <a href="#projeler">Projeler</a>
+        <a href="#teknolojiler">Teknolojiler</a>
+        <a href="#iletisim">İletişim</a>
+        <a href="https://github.com/KULLANICI_ADIN" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/LINKEDIN_LINKIN" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="projeler">
+        <h2>Projeler</h2>
+
+        <article class="project-card">
+          <div class="project-header">
+            <h3 class="project-title">Teknofest 2026 – Sürü İHA Haberleşme Mimarisi</h3>
+            <span class="project-meta">Ekip projesi • Finalist</span>
+          </div>
+          <p class="project-desc">
+            Teknofest 2026 Sürü İHA yarışması kapsamında sürü halindeki insansız hava araçları arasında düşük gecikmeli ve güvenilir veri aktarımı sağlayan haberleşme mimarisi araştırması ve geliştirme çalışmaları.
+          </p>
+          <p class="project-desc">
+            MAVLink protokolü, UDP soketleri ve Ultra-Wideband (UWB) konum/haberleşme teknolojileri üzerine kodlama ve sistem entegrasyonu gerçekleştirildi.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">MAVLink</span>
+            <span class="tag">UDP Sockets</span>
+            <span class="tag">UWB</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/KULLANICI_ADIN" target="_blank" rel="noopener">Kaynak kodu</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <h3 class="project-title">Akademik Danışman Öneri ve Graf Analiz Sistemi</h3>
+            <span class="project-meta">Ekip projesi</span>
+          </div>
+          <p class="project-desc">
+            1.239 akademik kayıt üzerinden akademisyenlerin çalışma alanlarını ve iş birliği potansiyellerini analiz ederek uygun danışman önerileri sunan Python CLI uygulaması.
+          </p>
+          <p class="project-desc">
+            BFS algoritması, derece merkeziliği (degree centrality) ile Jaccard, Overlap ve Cosine benzerlik metrikleri uygulandı; birim testleri (unit tests) ve graf dışa aktarma özellikleri eklendi.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Graf Algoritmaları</span>
+            <span class="tag">Unit Testing</span>
+            <span class="tag">CLI</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/KULLANICI_ADIN" target="_blank" rel="noopener">Kaynak kodu</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <h3 class="project-title">Pardus Log Analyzer</h3>
+          </div>
+          <p class="project-desc">
+            Pardus Linux sistemlerinde log dosyalarını modüler şekilde analiz eden, filtreleyen ve raporlayan bir Bash aracı. Otomatik zamanlanmış görevler için cron yönetimi içeriyor.
+          </p>
+          <p class="project-desc">
+            Komut satırı (CLI), whiptail ile terminal arayüzü (TUI) ve Zenity ile grafik arayüz (GUI) olmak üzere üç farklı kipte çalışıyor.
+          </p>
+          <div class="tags">
+            <span class="tag">Bash</span>
+            <span class="tag">Pardus Linux</span>
+            <span class="tag">cron</span>
+            <span class="tag">whiptail</span>
+            <span class="tag">Zenity</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/KULLANICI_ADIN/pardus-log-analyzer" target="_blank" rel="noopener">Kaynak kodu</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <h3 class="project-title">Arama Veri Yapılarının Analizi ve Kıyaslaması</h3>
+          </div>
+          <p class="project-desc">
+            370.105 İngilizce kelimeden oluşan veri seti üzerinde Sıralı Dizi (Sorted Array), İkili Arama Ağacı (BST), AVL Ağacı ve Hash Table veri yapılarının Python ile sıfırdan uygulanıp performanslarının ölçüldüğü proje.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Veri Yapıları</span>
+            <span class="tag">Algoritma Analizi</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/KULLANICI_ADIN" target="_blank" rel="noopener">Kaynak kodu ve sonuçlar</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <h3 class="project-title">MAZE BALL</h3>
+          </div>
+          <p class="project-desc">
+            Boru parçalarını döndürerek topu çıkışa ulaştırmaya dayalı tarayıcı tabanlı bulmaca oyunu. Yolun geçerliliği ve bağlantısı Derinlik Öncelikli Arama (DFS) algoritması ile kontrol ediliyor; ses kontrolleri ve durum yönetimi içeriyor.
+          </p>
+          <div class="tags">
+            <span class="tag">JavaScript</span>
+            <span class="tag">HTML5 Canvas</span>
+            <span class="tag">CSS</span>
+            <span class="tag">DFS</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/KULLANICI_ADIN" target="_blank" rel="noopener">Kaynak kodu</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <h3 class="project-title">Kurye Rota & Debugging Arcade Oyunu</h3>
+          </div>
+          <p class="project-desc">
+            A* yol bulma algoritması ve dinamik engel yönlendirmesini durum makinesi (state machine) mantığıyla birleştiren tarayıcı oyunu. Teslimat mini-görevlerinde tek satırlık kod hatalarını bulma mekaniği içeriyor.
+          </p>
+          <div class="tags">
+            <span class="tag">JavaScript</span>
+            <span class="tag">HTML5 Canvas</span>
+            <span class="tag">A* Algoritması</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/KULLANICI_ADIN" target="_blank" rel="noopener">Kaynak kodu</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <h3 class="project-title">Yapay Zeka Destekli Görsel Sınıflandırma</h3>
+          </div>
+          <p class="project-desc">
+            Kullanıcıların yüklediği görselleri JSON tabanlı iş kuyruğu (job queue) üzerinden işleyip Python (MobileNetV2) modeliyle sınıflandıran web uygulaması.
+          </p>
+          <div class="tags">
+            <span class="tag">PHP</span>
+            <span class="tag">Python</span>
+            <span class="tag">MobileNetV2</span>
+            <span class="tag">JSON</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/KULLANICI_ADIN" target="_blank" rel="noopener">Kaynak kodu</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <h3 class="project-title">Futbol Ligi Veri Tabanı Yönetim Sistemi</h3>
+          </div>
+          <p class="project-desc">
+            Chen ve Kazayağı (Crow's Foot) ER diyagramları ile tasarlanmış, normalizasyon kurallarına uygun MySQL şeması ve çok tablolu SQL join sorguları içeren lig yönetimi veri tabanı.
+          </p>
+          <div class="tags">
+            <span class="tag">MySQL</span>
+            <span class="tag">SQL</span>
+            <span class="tag">ER Diyagramı</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/KULLANICI_ADIN" target="_blank" rel="noopener">Kaynak kodu ve diyagramlar</a>
+          </div>
+        </article>
+      </section>
+
+      <section>
+        <h2>Diğer Çalışmalar</h2>
+        <ul class="other-list">
+          <li><strong>Akıllı Şehir Lojistik Simülasyonu:</strong> Java'da OOP, özel exception sınıfları ve kuyruk (queue) veri yapılarıyla geliştirilmiş simülasyon.</li>
+          <li><strong>8086 Assembly Selection Sort:</strong> emu8086 ortamında bellekteki (DS:0200h–DS:0209h) 10 işaretsiz 8-bit tamsayıyı sıralayan Assembly programı.</li>
+          <li><strong>Rust Dili İncelemesi:</strong> Sahiplik (ownership) modeli, eşzamanlılık (concurrency), trait yapıları ve bellek yönetimi üzerine teknik dokümantasyon ve sunum.</li>
+          <li><strong>SEED Labs Siber Güvenlik Laboratuvarları:</strong> Ubuntu 20.04 ve Docker üzerinde klasik şifre analizi, blok şifre/IV saldırıları, TCP SYN flood, SQL injection ve XSS uygulamaları.</li>
+        </ul>
+      </section>
+
+      <section id="teknolojiler">
+        <h2>Kullandığım Teknolojiler</h2>
+        <div class="skills-grid">
+          <div class="skill-box">
+            <h3>Programlama Dilleri</h3>
+            <p>Python, Java, C#, C, JavaScript, PHP, Rust, SQL, Bash, 8086 Assembly, HTML, CSS</p>
+          </div>
+          <div class="skill-box">
+            <h3>Oyun Geliştirme</h3>
+            <p>Unity (2D/3D mekanikler, C#), HTML5 Canvas</p>
+          </div>
+          <div class="skill-box">
+            <h3>Linux & Sistem</h3>
+            <p>Pardus, Ubuntu, Bash betikleme, cron, Docker, VirtualBox</p>
+          </div>
+          <div class="skill-box">
+            <h3>Veri Tabanı & Güvenlik</h3>
+            <p>MySQL, ER diyagramları, SEED Labs, SQL Injection, XSS</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="iletisim">
+      <h2>İletişim</h2>
+      <p>Projelerim hakkında konuşmak ya da staj ve iş fırsatları için bana ulaşabilirsin.</p>
+      <div class="links">
+        <a href="mailto:EPOSTA_ADRESIN">EPOSTA_ADRESIN</a>
+        <a href="https://linkedin.com/in/LINKEDIN_LINKIN" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/KULLANICI_ADIN" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p class="copyright">© 2026 Ayşe Nur Büyükoflaz</p>
+    </footer>
+  </div>
+
+  <script>
+    const btn = document.getElementById("themeToggle");
+    const html = document.documentElement;
+    btn.addEventListener("click", () => {
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      btn.textContent = isDark ? "Koyu Tema" : "Açık Tema";
+    });
+  </script>
+</body>
+</html>
+
